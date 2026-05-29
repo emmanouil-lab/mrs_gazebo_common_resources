@@ -112,6 +112,7 @@ set(LIBRARIES
   MrsGazeboCommonResources_LightPlugin
   MrsGazeboCommonResources_ServoCameraPlugin
   MrsGazeboCommonResources_DynamicModelPlugin
+  obstaclePathPlugin
   MrsGazeboCommonResources_SafetyLedPlugin
   MrsGazeboCommonResources_FluidResistancePlugin
   MrsGazeboCommonResources_MotorSpeedRepublisherPlugin
@@ -339,6 +340,17 @@ target_link_libraries(MrsGazeboCommonResources_DynamicModelPlugin
   ${Boost_LIBRARIES}
   )
 
+# Lightweight waypoint plugin used by imported dynamic corridor worlds.
+add_library(obstaclePathPlugin SHARED
+  src/sensor_and_model_plugins/obstacle_path_plugin.cpp
+  )
+
+target_link_libraries(obstaclePathPlugin
+  ${GAZEBO_LIBRARIES}
+  ${catkin_LIBRARIES}
+  ${Boost_LIBRARIES}
+  )
+
 # SafetyLedPlugin
 
 add_library(MrsGazeboCommonResources_SafetyLedPlugin SHARED
@@ -433,6 +445,10 @@ install(DIRECTORY models/
 
 install(DIRECTORY worlds/
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/worlds
+  )
+
+install(DIRECTORY launch/
+  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/launch
   )
 
 install(DIRECTORY config/

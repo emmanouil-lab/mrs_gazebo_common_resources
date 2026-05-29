@@ -8,9 +8,10 @@ This package contains common gazebo files (worlds, models and plugins) for the [
 
 ## Worlds
 
-- [forest.world](worlds/forest.world)
-- [grass_plane.world](worlds/grass_plane.world)
-- [uneven_plane.world](worlds/uneven_plane.world)
+- [bookstore.world](worlds/bookstore.world)
+- [factory.world](worlds/factory.world)
+- [factory_dynamic_slam_fast.world](worlds/factory_dynamic_slam_fast.world)
+- [small_house.world](worlds/small_house.world)
 
 ## Models
 
